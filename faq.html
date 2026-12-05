@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>常见问题与 HTTPS 说明 — 盒子助手 BoxADB</title>
+<meta name="description" content="盒子助手 BoxADB 常见问题：连不上/未授权、无线调试配对码过期、查不到广播、自签证书警告、能否开公网，以及为什么必须用 HTTPS 访问。" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="盒子助手 BoxADB · 常见问题" />
+<meta property="og:description" content="连不上、未授权、配对码过期、自签证书警告怎么办，以及为什么必须用 HTTPS 打开。" />
+<meta property="og:image" content="https://wukongdaily.github.io/boxadb-home/assets/https-login.jpeg" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/logo.png" alt="" width="26" height="26" />
+      <span>盒子助手</span><em>BoxADB</em>
+    </a>
+    <div class="nav-links">
+      <a href="features.html">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html" class="on">常见问题</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">首页</a> / 常见问题</p>
+    <h1>常见问题</h1>
+    <p>连不上、未授权、配对码过期、证书警告，基本都在这里。没找到就<a href="https://github.com/wukongdaily/boxadb/issues" rel="noopener">开个 Issue</a>。</p>
+  </div>
+</header>
+
+<main>
+<section id="https">
+  <div class="wrap two-col">
+    <div>
+      <h2>为什么一定要用 HTTPS 打开</h2>
+      <p>
+        你的操作路径是：<b>浏览器 → NAS / 桥 → 电视盒子</b>。
+        后一段走 ADB 协议本身，前一段靠网页协议 —— 而 ADB 的权限极大：装应用、执行 shell、读写文件，
+        等于把盒子交出去。
+      </p>
+      <p>
+        如果用 <code>http://</code> 打开，配对码、每条 ADB 命令、上传的 APK 在这第一段全程明文，
+        同网抓包就能拿到盒子控制权。<b>ADB 给的安全，全在网页入口漏光。</b>
+      </p>
+      <p>
+        还有一个更硬的原因：浏览器只在加密页面里开放「生成连接盒子所需密钥」的能力，
+        所以 <code>http://</code> 打开的页面<b>根本连不上盒子</b>。这不是偏好问题，是功能开关。
+      </p>
+      <p class="muted">
+        Docker 版自带一张自签证书，并把 <code>http://…:8765/</code> 自动跳到加密地址；
+        第一次打开点「高级 → 继续访问」，只需点这一次。
+        飞牛版经统一网关访问，天然与 NAS 同源加密，不用额外配置。
+      </p>
+    </div>
+    <figure class="shot shot-tall">
+      <img src="assets/https-login.jpeg" alt="飞牛 App 登录页：开启 HTTPS 安全访问开关" width="2180" height="4820" loading="lazy" />
+      <figcaption>用飞牛 App 连 NAS 时，同样要把「HTTPS 安全访问」打开</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap-narrow">
+    <h2>连接与授权</h2>
+    <details open>
+      <summary>连不上 / 一直提示未授权，怎么办？</summary>
+      <div class="faq-body">
+        <p>按顺序查三件事：</p>
+        <p>① 电视上开发者选项里的调试开关开对了没有 —— 见<a href="index.html#compat">三种设备类型对照表</a>，开错开关是头号原因。<br />
+        ② 电脑/NAS 和盒子是否在同一网段（跨 VLAN、访客网络通常连不上）。<br />
+        ③ Docker 版是否带了 <code>--network host</code>。不带的话 adb 授权会被记到 docker0 的虚拟地址上，表现就是忽好忽坏。</p>
+      </div>
+    </details>
+    <details>
+      <summary>提示配对码不对或已过期</summary>
+      <div class="faq-body">
+        <p>回电视上那个「使用配对码配对设备」窗口，重新抄一遍 6 位码。配对码有时效，抄慢了就会过期；过期后要回电视重新打开那个窗口。</p>
+      </div>
+    </details>
+    <details>
+      <summary>没查到无线调试广播</summary>
+      <div class="faq-body">
+        <p>先确认电视「无线调试」已打开。Docker 版若没走 host 网络，收不到 mDNS 广播，此时手填端口即可。
+        端口在电视「无线调试 → 使用配对码配对设备」窗口里能看到。</p>
+      </div>
+    </details>
+    <details>
+      <summary>这台盒子以前配过对，还要再配一次吗？</summary>
+      <div class="faq-body">
+        <p>不用。凭据还在的话端口留空直接连即可。但注意：配对凭据存在 Docker 的 <code>boxadb-data</code> 卷里，<b>删卷等于重新配一次</b>。</p>
+      </div>
+    </details>
+    <details>
+      <summary>第一次打开提示「连接不是私密连接」</summary>
+      <div class="faq-body">
+        <p>正常现象，Docker 版用的是自签证书。点「高级 → 继续访问」，只需点这一次。挂了数据卷后重启容器证书不变，不用再点。</p>
+      </div>
+    </details>
+    <details>
+      <summary>换了 NAS 的 IP，证书又警告了</summary>
+      <div class="faq-body">
+        <p>自签证书里写入了主机地址。换 IP 后用 <code>BRIDGE_TLS_HOSTS</code> 把新地址带上重新生成证书，或者继续点一次「继续访问」。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap-narrow">
+    <h2>使用与部署</h2>
+    <details>
+      <summary>能不能开到公网，在外面连家里的盒子？</summary>
+      <div class="faq-body">
+        <p>不建议。这个服务本身没有登录密码，默认 <code>BRIDGE_PRIVATE_ONLY=1</code> 只允许连接局域网内设备。
+        真要远程，走 NAS 自己的加密访问方案（厂商的远程访问、或自建带认证的隧道），不要把端口直接开放到公网。</p>
+      </div>
+    </details>
+    <details>
+      <summary>和电脑上手动敲 adb 比，好处在哪？</summary>
+      <div class="faq-body">
+        <p>不用装 platform-tools、不用记命令、手机平板也能用；装 XAPK / APKM 这类多包结构不用自己拆；
+        找不到遥控器时网页就是遥控器。需要精细操作时，内置终端照样能敲原始 adb 命令，没有被阉割。</p>
+      </div>
+    </details>
+    <details>
+      <summary>Safari / iPhone 打不开网页版？</summary>
+      <div class="faq-body">
+        <p>网页版（GitHub Pages + 本机桥）依赖 WebUSB 等能力，Safari 暂不支持。
+        用 Docker 版或飞牛原生版即可，Safari 走加密同源访问没有这条限制。</p>
+      </div>
+    </details>
+    <details>
+      <summary>GHCR 拉不动镜像</summary>
+      <div class="faq-body">
+        <p>改用 Docker Hub 那份：<code>wukongdaily/boxadb:latest</code>，内容与 GHCR 完全一致。</p>
+      </div>
+    </details>
+    <details>
+      <summary>飞牛版为什么没有「USB 直连」按钮？</summary>
+      <div class="faq-body">
+        <p>NAS 上插数据线直连盒子没有实际意义，飞牛原生版在构建时就把这个入口硬关闭了，走网络 ADB 与无线调试配对。</p>
+      </div>
+    </details>
+    <details>
+      <summary>上传 APK 时 iPhone 的 Safari 选不到文件</summary>
+      <div class="faq-body">
+        <p>iOS 的文件选择器对扩展名过滤很严格。已在 v0.1.27 修复：安装包列表选不到时，走「浏览」里选「已下载文件」并允许全部文件类型，页面会按后缀校验，非安装包会被拦下。</p>
+      </div>
+    </details>
+    <details>
+      <summary>项目收费吗？可以商用吗？</summary>
+      <div class="faq-body">
+        <p>完全开源，MIT 许可，免费使用。致谢底层协议实现 <a href="https://github.com/yume-chan/ya-webadb" rel="noopener">ya-webadb (Tango)</a>、<a href="https://xtermjs.org/" rel="noopener">xterm.js</a>、<a href="https://github.com/101arrowz/fflate" rel="noopener">fflate</a>，均为 MIT。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap end-in">
+    <h2>还是不行？</h2>
+    <p>把浏览器控制台和桥接程序的报错一起贴上来，Issue 里一条条回。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://github.com/wukongdaily/boxadb/issues" rel="noopener">开 Issue</a>
+      <a class="btn btn-ghost" href="https://space.bilibili.com/250915741" rel="noopener">B 站找作者</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">主仓库</a>
+      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub</a>
+      <a href="https://space.bilibili.com/250915741" rel="noopener">B 站</a>
+    </div>
+    <p class="muted">盒子助手 BoxADB · 开源 MIT</p>
+  </div>
+</footer>
+
+</body>
+</html>

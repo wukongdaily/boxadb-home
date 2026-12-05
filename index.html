@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>盒子助手 BoxADB — 网页版 ADB 工具箱，管理电视/盒子不用装客户端</title>
+<meta name="description" content="专为 Android TV / 电视盒子设计的网页版 ADB 工具箱：流式安装 APK/XAPK/APKM、内置 ADB 终端、虚拟遥控器、设备信息、截图与重启。支持网页版、Docker、飞牛 fnOS 原生、iStoreOS 四种用法，开源 MIT。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="盒子助手 BoxADB — 网页版 ADB 工具箱" />
+<meta property="og:description" content="浏览器直连电视盒子：装 APK、敲 ADB、当遥控器。网页版 / Docker / 飞牛原生 / iStoreOS 四种用法，开源免费。" />
+<meta property="og:image" content="https://wukongdaily.github.io/boxadb-home/assets/cover-docker.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://wukongdaily.github.io/boxadb-home/assets/cover-docker.jpg" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/logo.png" alt="" width="26" height="26" />
+      <span>盒子助手</span><em>BoxADB</em>
+    </a>
+    <div class="nav-links">
+      <a href="features.html">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">开源 · MIT · 无需装客户端</p>
+    <h1>浏览器里，把电视盒子管明白</h1>
+    <p class="lead">
+      盒子助手是一个<b>网页版 ADB 工具箱</b>。填盒子 IP 就能连上，流式安装 APK / XAPK / APKM、
+      敲 ADB 命令、当遥控器、看设备信息、截图、重启 —— 不用在电脑上装 platform-tools，也不用 root 盒子。
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+      <a class="btn btn-ghost" href="install.html">看怎么装</a>
+      <a class="btn btn-ghost" href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub 仓库</a>
+      <a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1RwsG6dEd9" rel="noopener">视频教程</a>
+    </div>
+    <ul class="stats">
+      <li><b data-stat="stars">567</b><span>GitHub Star（4 个仓库）</span></li>
+      <li><b data-stat="forks">114</b><span>Fork</span></li>
+      <li><b data-stat="rel_dl">4,324</b><span>Release 文件下载（<b data-stat="rel_cnt">23</b> 个版本）</span></li>
+      <li><b data-stat="fnos">1,977</b><span>飞牛装机（<span data-stat="fnos_age">11-26 上架，约 9 天</span>）</span></li>
+      <li><b data-stat="pulls">2,900</b><span>Docker Hub 拉取</span></li>
+      <li><b data-stat="visitors">4,993</b><span>两周独立访客（GitHub 后台）</span></li>
+      <li><b data-stat="clones">674</b><span>两周 clone / pull 人数</span></li>
+      <li><b>4</b><span>种部署形态 · x86-64 与 arm64</span></li>
+    </ul>
+    <p class="stats-note">数据截至 <span data-stat="asof">2026-12-05</span>：Star / Fork / Release 下载与访客、clone 来自 GitHub API，Docker 拉取来自 Docker Hub，飞牛装机来自飞牛开发者中心概览页。</p>
+    <figure class="hero-cover">
+      <img src="assets/cover-docker.jpg" alt="盒子助手 BoxADB 封面图：网页版 ADB 工具箱" width="1920" height="1080" loading="eager" />
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section id="features">
+  <div class="wrap">
+    <h2>能干什么</h2>
+    <p class="sec-lead">六个高频动作，全部在浏览器一个页面里完成。点开看每个功能的实际界面截图。</p>
+    <div class="grid grid-3">
+      <a class="card card-link" href="features.html#install-app">
+        <h3>流式安装 APK / XAPK / APKM</h3>
+        <p>拖进来就装。多包结构自动拆开按顺序推给盒子，大文件边读边传，不占满内存。</p>
+        <span class="go">看截图 →</span>
+      </a>
+      <a class="card card-link" href="features.html#terminal">
+        <h3>内置 ADB 终端</h3>
+        <p>浏览器里的真终端（xterm.js），能敲任意 adb 命令，不用另开电脑上的 adb。</p>
+        <span class="go">看截图 →</span>
+      </a>
+      <a class="card card-link" href="features.html#remote">
+        <h3>虚拟遥控器</h3>
+        <p>方向键、确认、返回、主页、音量。找不到遥控器时，手机打开网页就能应急。</p>
+        <span class="go">看截图 →</span>
+      </a>
+      <a class="card card-link" href="features.html#device">
+        <h3>设备信息</h3>
+        <p>CPU / GPU / 系统版本 / 内存与存储余量一眼看全，不用连电脑敲 getprop。</p>
+        <span class="go">看截图 →</span>
+      </a>
+      <a class="card card-link" href="features.html#apps">
+        <h3>应用管理</h3>
+        <p>已装应用可启动、强制停止、卸载、清除数据，批量清理省内存时很顺手。</p>
+        <span class="go">看截图 →</span>
+      </a>
+      <a class="card card-link" href="features.html#log">
+        <h3>日志与截图重启</h3>
+        <p>实时 logcat 带关键字过滤，一键抓盒子画面、一键重启，排查不用跑电视前。</p>
+        <span class="go">看截图 →</span>
+      </a>
+    </div>
+
+    <div class="feature-row" id="pairing" style="margin-top:34px;border-top:1px solid var(--line)">
+      <div class="f-text">
+        <span class="badge">特色功能</span>
+        <h3>无线调试配对：卡住的那一步，页面直接教你怎么过</h3>
+        <p>新款 Google TV、索尼电视这类设备，5555 端口是<b>加密的配对端口</b>，明文连不上，
+        大多数人卡在这里。盒子助手把引导做进了弹窗：告诉你去电视的哪一屏抄 6 位配对码和配对端口，
+        填完自动把端口固定成 5555 —— 以后重启只要开着无线调试就能直连，凭据还留着，不用重配。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-pairing.jpg" alt="无线调试配对弹窗：提示端口不接受明文连接，并引导填写配对码与配对端口" width="2216" height="1544" loading="lazy" />
+        <figcaption>端口不接受明文连接时的配对引导弹窗</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="alt">
+  <div class="wrap">
+    <h2>四种用法，按你的场景挑一个</h2>
+    <p class="sec-lead">同一套前端，四种落地形态。只在电脑上用选第一种；想让手机平板随时能连，选 Docker 或飞牛版。</p>
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-head">
+          <h3>① 网页版 + 本机桥</h3>
+          <p class="plan-for">只在电脑上用（Windows / macOS / Linux）</p>
+        </div>
+        <ol class="steps">
+          <li>下载对应系统的桥接程序，双击打开</li>
+          <li>浏览器打开网页版，填盒子 IP → 连接设备</li>
+        </ol>
+        <div class="plan-links">
+          <a href="install.html#desktop">详细步骤</a>
+          <a href="https://github.com/wukongdaily/boxadb/releases" rel="noopener">下载桥接程序</a>
+        </div>
+      </article>
+
+      <article class="plan">
+        <div class="plan-head">
+          <h3>② NAS / Docker 版</h3>
+          <p class="plan-for">家里有 NAS / 软路由，手机平板也要能连</p>
+        </div>
+        <p class="plan-note">网页和桥装在同一个容器里，局域网内任何设备打开网址就能用，不用每台电脑再开桥。</p>
+        <div class="plan-links">
+          <a href="install.html#docker">完整命令与两个坑</a>
+          <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub</a>
+        </div>
+      </article>
+
+      <article class="plan">
+        <div class="plan-head">
+          <h3>③ 飞牛 fnOS 原生版</h3>
+          <p class="plan-for">用飞牛 NAS 的人</p>
+        </div>
+        <p class="plan-note">装进应用中心，经统一网关与 NAS 同源访问，桌面点图标就开。支持 x86-64 与 arm64。</p>
+        <div class="plan-links">
+          <a href="install.html#fnos">安装方式</a>
+          <a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener">飞牛版仓库</a>
+        </div>
+      </article>
+
+      <article class="plan">
+        <div class="plan-head">
+          <h3>④ iStoreOS 版</h3>
+          <p class="plan-for">用 iStoreOS 软路由的人</p>
+        </div>
+        <p class="plan-note">提供 apk / ipk 两种包，应用商店手动安装后，在服务菜单里点「盒子助手」。</p>
+        <div class="plan-links">
+          <a href="install.html#istoreos">安装方式</a>
+          <a href="https://github.com/wukongdaily/boxadb-istoreos" rel="noopener">iStoreOS 版仓库</a>
+        </div>
+      </article>
+    </div>
+    <p style="margin:26px 0 0"><a class="btn btn-ghost" href="install.html">安装页：命令、参数、注意事项</a></p>
+  </div>
+</section>
+
+<section id="compat">
+  <div class="wrap">
+    <h2>哪些设备能用</h2>
+    <p class="sec-lead">电视上的开关开错是连不上的头号原因。三种情况对号入座：</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类型</th><th>典型机型</th><th>电视上要开的开关</th><th>网页上怎么连</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>① 开了「USB 调试」就能连</td>
+            <td>多数安卓盒子（如 ONN 4K Plus）、大部分老电视</td>
+            <td>设置 → 开发者选项 → <b>USB 调试</b></td>
+            <td>填 IP → 连接</td>
+          </tr>
+          <tr>
+            <td>② 必须「无线调试」配对</td>
+            <td>2020 款 Google TV、新款索尼电视等</td>
+            <td>打开<b>无线调试</b>；提示配对时进「使用配对码配对设备」，把 6 位码填进网页</td>
+            <td>填 IP → 连接 → 补配对码</td>
+          </tr>
+          <tr>
+            <td>③ 没有「无线调试」选项</td>
+            <td>较老的电视 / 盒子</td>
+            <td>只有 <b>USB 调试</b> 可开，开了就能连（同 ①）</td>
+            <td>填 IP → 连接</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">浏览器支持</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>浏览器</th><th>网页版（Pages）</th><th>Docker 版 / 飞牛版</th></tr></thead>
+        <tbody>
+          <tr><td>Chrome / Edge</td><td>✅ 推荐</td><td>✅</td></tr>
+          <tr><td>Firefox</td><td>⚠️ 理论上支持，暂未充分实测</td><td>⚠️ 同上</td></tr>
+          <tr><td>Safari</td><td>❌ 暂不支持</td><td>✅ 走加密同源，没有网页版那条限制</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:14px">
+      想用 iPhone / iPad 的 Safari，就走 Docker 版或飞牛版 —— 这也是很多人把它常驻装进 NAS 的原因。
+      为什么必须用 HTTPS 打开，<a href="faq.html#https">这一节讲了原因</a>。
+    </p>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap-narrow">
+    <h2>最常见的三个问题</h2>
+    <details>
+      <summary>连不上 / 一直提示未授权</summary>
+      <div class="faq-body">
+        <p>先确认电视上开发者选项里的调试开关开对了（见上一节三种类型），再确认电脑和盒子在同一网段。
+        Docker 版务必带 <code>--network host</code>，否则 adb 授权会被记到 docker0 的虚拟地址上，表现就是忽好忽坏。</p>
+      </div>
+    </details>
+    <details>
+      <summary>第一次打开提示「连接不是私密连接」</summary>
+      <div class="faq-body">
+        <p>正常现象，Docker 版用的是自签证书。点「高级 → 继续访问」，只需点这一次；挂了数据卷后重启容器证书不变。</p>
+      </div>
+    </details>
+    <details>
+      <summary>能不能开到公网，在外面连家里的盒子？</summary>
+      <div class="faq-body">
+        <p>不建议。服务本身没有登录密码，默认只允许连接局域网内设备。要远程用请走 NAS 自己的加密访问方案。</p>
+      </div>
+    </details>
+    <p style="margin-top:26px"><a class="btn btn-ghost" href="faq.html">全部常见问题</a></p>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap end-in">
+    <h2>开始用</h2>
+    <p>选一种形态，五分钟之内连上你的盒子。项目开源，任何问题欢迎开 Issue。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+      <a class="btn btn-ghost" href="https://github.com/wukongdaily/boxadb/releases" rel="noopener">下载桌面版</a>
+      <a class="btn btn-ghost" href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">拉 Docker 镜像</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">主仓库</a>
+      <a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener">飞牛版</a>
+      <a href="https://github.com/wukongdaily/boxadb-istoreos" rel="noopener">iStoreOS 版</a>
+      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub</a>
+      <a href="https://space.bilibili.com/250915741" rel="noopener">B 站</a>
+      <a href="https://github.com/wukongdaily/boxadb/issues" rel="noopener">反馈问题</a>
+    </div>
+    <p class="credit">
+      协议与实现致谢（均为 MIT）：<a href="https://github.com/yume-chan/ya-webadb" rel="noopener">@yume-chan/ya-webadb (Tango)</a> ·
+      <a href="https://xtermjs.org/" rel="noopener">xterm.js</a> ·
+      <a href="https://github.com/101arrowz/fflate" rel="noopener">fflate</a>
+    </p>
+    <p class="muted">盒子助手 BoxADB · 开源 MIT · 本站为项目介绍页，应用本体在 GitHub Pages 与飞牛应用中心</p>
+  </div>
+</footer>
+
+</body>
+</html>

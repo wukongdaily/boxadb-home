@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>怎么装 — 盒子助手 BoxADB 四种部署形态</title>
+<meta name="description" content="盒子助手 BoxADB 安装指南：网页版 + 本机桥、NAS/Docker 版（含 docker run 与 Compose 写法）、飞牛 fnOS 原生版、iStoreOS 版。含 host 网络、数据卷、HTTPS 访问等注意事项。" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="盒子助手 BoxADB · 怎么装" />
+<meta property="og:description" content="四种部署形态：网页版+本机桥 / Docker / 飞牛原生 / iStoreOS，命令与坑都写清楚。" />
+<meta property="og:image" content="https://wukongdaily.github.io/boxadb-home/assets/istoreos.jpg" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/logo.png" alt="" width="26" height="26" />
+      <span>盒子助手</span><em>BoxADB</em>
+    </a>
+    <div class="nav-links">
+      <a href="features.html">功能</a>
+      <a href="install.html" class="on">安装</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">首页</a> / 安装</p>
+    <h1>怎么装</h1>
+    <p>四种形态，选一个就够。判断标准只有一条：<b>你是只在电脑上用，还是想让手机平板也能随时连盒子。</b></p>
+  </div>
+</header>
+
+<main>
+<section class="tight">
+  <div class="wrap">
+
+    <h2 id="desktop">① 网页版 + 本机桥</h2>
+    <p class="sec-lead">适合只在电脑上用的人。浏览器负责界面，本机桥负责跟盒子说 ADB。</p>
+    <ol class="steps" style="margin-bottom:22px">
+      <li>到 <a href="https://github.com/wukongdaily/boxadb/releases" rel="noopener">Releases</a> 下载对应系统的桥接程序（Windows / macOS / Linux，x86-64 与 arm64 都有）</li>
+      <li>双击打开桥接程序，不用配置</li>
+      <li>浏览器打开 <a href="https://wukongdaily.github.io/boxadb/" rel="noopener">网页版</a>，填盒子 IP（端口 5555 自动补）→ 点「连接设备」</li>
+    </ol>
+    <div class="callout">
+      <b>这一种要注意：</b>
+      <ul>
+        <li>网页版走 WebUSB / WebSocket，<b>Safari 暂不支持</b>，请用 Chrome 或 Edge。</li>
+        <li>电脑关机或桥接程序退出，网页就连不上盒子了 —— 想常驻请用下面两种。</li>
+      </ul>
+    </div>
+
+    <h2 id="docker" style="margin-top:48px">② NAS / Docker 版</h2>
+    <p class="sec-lead">网页和桥装在同一个容器里，局域网内任何设备打开网址就能用，不用每台电脑再开桥。</p>
+<pre class="code"><code>docker run -d --name boxadb --restart unless-stopped \
+  --network host \
+  -v boxadb-data:/data \
+  -e BRIDGE_HOST=0.0.0.0 \
+  -e BRIDGE_PORT=8765 \
+  -e BRIDGE_HTTPS_PORT=8766 \
+  -e BRIDGE_PRIVATE_ONLY=1 \
+  -e BRIDGE_STATE_DIR=/data \
+  -e TZ=Asia/Shanghai \
+  wukongdaily/boxadb:latest</code></pre>
+    <p style="margin:18px 0 0">然后打开加密地址（把 <code>你的NAS地址</code> 换成 NAS 的 IP，例如 <code>192.168.66.218</code>）：</p>
+<pre class="code"><code>https://你的NAS地址:8766/</code></pre>
+
+    <h3 class="sub">Docker Compose 写法</h3>
+<pre class="code"><code>services:
+  boxadb:
+    image: wukongdaily/boxadb:latest
+    container_name: boxadb
+    restart: unless-stopped
+    network_mode: host          # 关键：host 模式才能完整使用
+    volumes:
+      - boxadb-data:/data
+    environment:
+      BRIDGE_HOST: 0.0.0.0
+      BRIDGE_PORT: "8765"
+      BRIDGE_HTTPS_PORT: "8766"
+      BRIDGE_PRIVATE_ONLY: "1"
+      BRIDGE_STATE_DIR: /data
+      BRIDGE_TLS_HOSTS: 你的NAS地址   # 写进自签证书的域名/IP 列表
+      TZ: Asia/Shanghai
+volumes:
+  boxadb-data:</code></pre>
+
+    <div class="callout">
+      <b>四个必须知道的点：</b>
+      <ul>
+        <li><code>--network host</code> 不是可选项。默认桥接会把连接来源改写成 docker0 虚拟地址，盒子上的 adb 授权就记到了那个假地址上，出现忽好忽坏的未授权；而且「无线调试」的端口广播也收不到，配对时只能手填端口。系统图形界面不支持 host 网络时，退成 <code>-p 8765:8765 -p 8766:8766</code> 也能用，只是每次要自己抄端口。</li>
+        <li>请挂上 <code>-v boxadb-data:/data</code>：重启容器不会换自签证书（不用反复点「继续访问」），<b>配对凭据也存在这里</b>，删卷等于重新配一次对。</li>
+        <li>镜像同时发到两个仓库，内容完全一致：<code>wukongdaily/boxadb</code>（Docker Hub）和 <code>ghcr.io/wukongdaily/boxadb</code>。国内网络经常连不上 GHCR，拉不到就用 Docker Hub 这份。</li>
+        <li>服务本身没有登录密码，默认只允许连局域网内设备 —— <b>不要把端口开放到公网</b>。</li>
+      </ul>
+    </div>
+    <p style="margin-top:20px">
+      完整参数与更多常见问题见
+      <a href="https://github.com/wukongdaily/boxadb/blob/main/INSTALL-docker.md" rel="noopener">INSTALL-docker.md</a> ·
+      <a href="https://www.bilibili.com/video/BV1Bg1Ez7EUC/" rel="noopener">Docker 部署视频教程</a> ·
+      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub 镜像页</a>
+    </p>
+
+    <h2 id="fnos" style="margin-top:48px">③ 飞牛 fnOS 原生版</h2>
+    <p class="sec-lead">用飞牛 NAS 的人选这个。装进应用中心，经统一网关与 NAS 同源访问，桌面点图标就开，天然就是 HTTPS。</p>
+    <ol class="steps" style="margin-bottom:16px">
+      <li>飞牛应用中心搜索「盒子助手」直接安装（商店版由官方分发）</li>
+      <li>或从 <a href="https://github.com/wukongdaily/boxadb-fnos/releases" rel="noopener">飞牛版 Releases</a> 下载 <code>.fpk</code>，在应用中心手动安装</li>
+      <li>安装时会自动依赖 Node.js 运行时，装完从飞牛桌面点图标打开</li>
+    </ol>
+    <div class="callout">
+      <b>说明：</b>
+      <ul>
+        <li>支持 x86-64 与 arm64 的飞牛机型。</li>
+        <li>自 2026-11 起，飞牛应用包必须由开发者证书签名，商店不接受无签名包。</li>
+        <li>这一版<b>关掉了 USB 数据线直连</b>（NAS 上没意义），走的是网络 ADB 与无线调试配对。</li>
+      </ul>
+    </div>
+    <p style="margin-top:20px"><a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener">飞牛版仓库 boxadb-fnos</a></p>
+
+    <h2 id="istoreos" style="margin-top:48px">④ iStoreOS 版</h2>
+    <p class="sec-lead">用 iStoreOS 软路由的人选这个。提供 apk 与 ipk 两种包，装完在服务菜单里点「盒子助手」。</p>
+    <figure class="shot" style="margin:22px 0">
+      <img src="assets/istoreos.jpg" alt="iStoreOS 系统里的盒子助手插件界面：未连接状态与选择文件按钮" width="3816" height="1644" loading="lazy" />
+      <figcaption>iStoreOS 里的盒子助手：左侧是系统导航，插件窗口内是同一套界面</figcaption>
+    </figure>
+    <p><a href="https://github.com/wukongdaily/boxadb-istoreos" rel="noopener">iStoreOS 版仓库 boxadb-istoreos</a></p>
+
+    <h2 id="choose" style="margin-top:48px">到底选哪个</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>你的情况</th><th>选这个</th><th>常驻</th><th>手机能用</th></tr></thead>
+        <tbody>
+          <tr><td>只在电脑上偶尔装个包</td><td>① 网页版 + 本机桥</td><td>否（电脑得开着）</td><td>否</td></tr>
+          <tr><td>家里有 NAS / 软路由，想随时用</td><td>② Docker 版</td><td>✅</td><td>✅（Safari 也行）</td></tr>
+          <tr><td>用飞牛</td><td>③ 飞牛原生版</td><td>✅</td><td>✅</td></tr>
+          <tr><td>用 iStoreOS 路由器</td><td>④ iStoreOS 版</td><td>✅</td><td>✅</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <a href="features.html"><span class="lbl">上一页</span>功能一览</a>
+      <a href="faq.html" style="text-align:right"><span class="lbl">下一页</span>常见问题与 HTTPS 说明</a>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">主仓库</a>
+      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub</a>
+      <a href="https://space.bilibili.com/250915741" rel="noopener">B 站</a>
+    </div>
+    <p class="muted">盒子助手 BoxADB · 开源 MIT</p>
+  </div>
+</footer>
+
+</body>
+</html>

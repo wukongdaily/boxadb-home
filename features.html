@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>功能一览 — 盒子助手 BoxADB</title>
+<meta name="description" content="盒子助手 BoxADB 六个核心功能的实际界面截图：流式安装 APK/XAPK/APKM、ADB 终端、虚拟遥控器、设备信息、应用管理、日志与截图重启。" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="盒子助手 BoxADB · 功能一览" />
+<meta property="og:description" content="装 APK、敲 ADB、当遥控器、看设备信息、管应用、查日志 —— 全部在浏览器一个页面里。" />
+<meta property="og:image" content="https://wukongdaily.github.io/boxadb-home/assets/fnos-install.jpg" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/logo.png" alt="" width="26" height="26" />
+      <span>盒子助手</span><em>BoxADB</em>
+    </a>
+    <div class="nav-links">
+      <a href="features.html" class="on">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">首页</a> / 功能</p>
+    <h1>功能一览</h1>
+    <p>下面七张图都是真实界面。网页版和 Docker 版看到的是同一套界面，只是外面那层壳不同。</p>
+  </div>
+</header>
+
+<main>
+<section class="tight">
+  <div class="wrap">
+
+    <div class="feature-row" id="install-app">
+      <div class="f-text">
+        <span class="badge">安装应用</span>
+        <h3>拖进来就装，XAPK / APKM 自动拆开</h3>
+        <p>把安装包拖进页面即可开始安装。多包结构（XAPK、APKM）会自动识别、按顺序推给盒子；
+        大文件走流式传输，边读边传，不会先把整个包读进内存。装完直接在列表里能看到。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-install.jpg" alt="安装应用标签页：拖拽上传区与已连接状态" width="1920" height="1080" loading="lazy" />
+        <figcaption>「安装应用」页：拖拽上传区 + 顶部连接状态（已连接）</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip" id="pairing">
+      <div class="f-text">
+        <span class="badge">特色功能 · 无线调试配对</span>
+        <h3>卡住 90% 用户的那一步，页面直接带你过</h3>
+        <p>新款 Google TV、索尼电视的 5555 端口是<b>加密的配对端口</b>，明文连接会被拒绝。
+        这个弹窗把引导做进了流程里：先告诉你去电视「无线调试」的第二屏抄 6 位配对码和配对端口，
+        填完自动把端口固定成 5555。以后重启设备，只要开着无线调试就能直连，凭据留着不用重配。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-pairing.jpg" alt="无线调试配对弹窗：提示端口不接受明文连接，引导填写配对码与配对端口" width="2216" height="1544" loading="lazy" />
+        <figcaption>端口不接受明文连接时的配对引导：① 设备地址与连接端口，② 配对码与配对端口</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row" id="device">
+      <div class="f-text">
+        <span class="badge">设备信息</span>
+        <h3>盒子底细，一屏看完</h3>
+        <p>CPU、GPU 型号、Android 版本、内存可用/总量、存储占用，全部从设备实时读取，
+        不用连电脑敲 <code>getprop</code>。挑安装包、判断能不能装新版本时特别省事。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-device.jpg" alt="设备信息标签页：CPU/GPU 型号与内存存储占用" width="1920" height="1080" loading="lazy" />
+        <figcaption>「设备信息」页：硬件参数面板 + 内存/存储占用条</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip" id="terminal">
+      <div class="f-text">
+        <span class="badge">ADB 终端</span>
+        <h3>浏览器里的真终端</h3>
+        <p>基于 xterm.js，能敲任意 adb 命令，输出原样回显。图形界面没覆盖到的操作（
+        <code>pm</code>、<code>settings</code>、<code>input</code>、<code>dumpsys</code>）这里都能直接做，
+        不用在另一台电脑上开 platform-tools。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-terminal.jpg" alt="ADB 终端标签页：命令行窗口与输出结果" width="1920" height="1080" loading="lazy" />
+        <figcaption>「ADB 终端」页：命令行与实时输出</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row" id="apps">
+      <div class="f-text">
+        <span class="badge">应用管理</span>
+        <h3>启动、强停、卸载、清数据</h3>
+        <p>已装应用带图标和包名列出来，四个动作点一下就完成。清理盒子卡顿、卸掉预装垃圾应用、
+        逐个排查是哪个 App 在后台占资源，都在这里做。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-apps.jpg" alt="应用管理标签页：应用列表与卸载/清除数据按钮" width="1920" height="1080" loading="lazy" />
+        <figcaption>「应用管理」页：应用卡片网格 + 操作按钮</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip" id="remote">
+      <div class="f-text">
+        <span class="badge">遥控器</span>
+        <h3>手机打开网页，就是遥控器</h3>
+        <p>方向键、确认、返回、主页、音量，外加截屏和重启快捷入口。
+        遥控器找不到、红外被挡住、或者只想躺着操作的时候最有用 ——
+        装进 NAS 的版本，手机在客厅直接连盒子，不用碰电脑。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-remote.jpg" alt="遥控器标签页：虚拟方向键与电源、主页、返回按键" width="1920" height="1080" loading="lazy" />
+        <figcaption>「遥控器」页：虚拟按键面板 + 截屏/重启入口</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row" id="log">
+      <div class="f-text">
+        <span class="badge">日志</span>
+        <h3>实时 logcat，带关键字过滤</h3>
+        <p>开始/停止随时控制，关键字过滤能只看你关心的那部分。
+        配合一键截图和一键重启，排查闪退、卡死这类问题不用来回跑电视前面。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-log.jpg" alt="日志标签页：实时 logcat 输出与过滤输入框" width="1920" height="1080" loading="lazy" />
+        <figcaption>「日志」页：logcat 滚动输出 + 过滤框 + 开始/停止</figcaption>
+      </figure>
+    </div>
+
+    <div class="pager">
+      <a href="index.html"><span class="lbl">上一页</span>首页</a>
+      <a href="install.html" style="text-align:right"><span class="lbl">下一页</span>怎么装（四种形态）</a>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html">常见问题</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">主仓库</a>
+      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub</a>
+      <a href="https://space.bilibili.com/250915741" rel="noopener">B 站</a>
+    </div>
+    <p class="muted">盒子助手 BoxADB · 开源 MIT</p>
+  </div>
+</footer>
+
+</body>
+</html>
