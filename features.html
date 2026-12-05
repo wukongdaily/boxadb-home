@@ -12,6 +12,15 @@
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" href="assets/logo.png" />
 <link rel="stylesheet" href="css/site.css" />
+  <!-- Microsoft Clarity 访问统计（异步注入，被拦截时不影响页面） -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zoais54d3z");
+  </script>
+  <script defer src="js/track.js"></script>
 </head>
 <body>
 
@@ -21,7 +30,7 @@
       <img src="assets/logo.png" alt="" width="26" height="26" />
       <span>盒子助手</span>
       <a class="donate" href="https://wkdaily.cpolar.cn/01" target="_blank" rel="noopener"
-         title="支持后续更新 · 在新窗口打开" aria-label="捐助支持，在新窗口打开">
+         title="支持后续更新 · 在新窗口打开" aria-label="捐助支持，在新窗口打开" data-track="donate_click">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20.8 5.1a5.4 5.4 0 0 0-7.7 0L12 6.2l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7l1.1 1.1L12 21.4l7.7-7.5 1.1-1.1a5.4 5.4 0 0 0 0-7.7Z"/>
@@ -34,7 +43,7 @@
       <a href="faq.html">常见问题</a>
       <a href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub</a>
     </div>
-    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener" data-track="open_webapp_click">打开网页版</a>
   </div>
 </nav>
 
@@ -161,7 +170,7 @@
       <a href="install.html">安装</a>
       <a href="faq.html">常见问题</a>
       <a href="https://github.com/wukongdaily/boxadb" rel="noopener">主仓库</a>
-      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub</a>
+      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener" data-track="install_docker">Docker Hub</a>
       <a href="https://space.bilibili.com/250915741" rel="noopener">B 站</a>
     </div>
     <p class="muted">盒子助手 BoxADB · 开源 MIT</p>

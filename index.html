@@ -14,6 +14,15 @@
 <link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" href="assets/logo.png" />
 <link rel="stylesheet" href="css/site.css" />
+  <!-- Microsoft Clarity 访问统计（异步注入，被拦截时不影响页面） -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zoais54d3z");
+  </script>
+  <script defer src="js/track.js"></script>
 </head>
 <body>
 
@@ -23,7 +32,7 @@
       <img src="assets/logo.png" alt="" width="26" height="26" />
       <span>盒子助手</span>
       <a class="donate" href="https://wkdaily.cpolar.cn/01" target="_blank" rel="noopener"
-         title="支持后续更新 · 在新窗口打开" aria-label="捐助支持，在新窗口打开">
+         title="支持后续更新 · 在新窗口打开" aria-label="捐助支持，在新窗口打开" data-track="donate_click">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"
              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20.8 5.1a5.4 5.4 0 0 0-7.7 0L12 6.2l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7l1.1 1.1L12 21.4l7.7-7.5 1.1-1.1a5.4 5.4 0 0 0 0-7.7Z"/>
@@ -36,7 +45,7 @@
       <a href="faq.html">常见问题</a>
       <a href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub</a>
     </div>
-    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener" data-track="open_webapp_click">打开网页版</a>
   </div>
 </nav>
 
@@ -49,10 +58,10 @@
       敲 ADB 命令、当遥控器、看设备信息、截图、重启 —— 不用在电脑上装 platform-tools，也不用 root 盒子。
     </p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
+      <a class="btn btn-primary" href="https://wukongdaily.github.io/boxadb/" rel="noopener" data-track="open_webapp_click">打开网页版</a>
       <a class="btn btn-ghost" href="install.html">看怎么装</a>
       <a class="btn btn-ghost" href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub 仓库</a>
-      <a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1RwsG6dEd9" rel="noopener">视频教程</a>
+      <a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1RwsG6dEd9" rel="noopener" data-track="video_click">视频教程</a>
     </div>
     <ul class="stats">
       <li><b data-stat="stars">567</b><span>GitHub Star（4 个仓库）</span></li>
@@ -66,10 +75,10 @@
     </ul>
     <p class="stats-note">数据截至 <span data-stat="asof">2026-12-05</span>：Star / Fork / Release 下载与访客、clone 来自 GitHub API，Docker 拉取来自 Docker Hub，飞牛装机来自飞牛开发者中心概览页。</p>
     <figure class="hero-cover">
-      <a class="cover-link" href="https://www.bilibili.com/video/BV1Bg1Ez7EUC/" target="_blank" rel="noopener" title="看 Docker 部署视频教程（B 站）" aria-label="盒子助手 Docker 版部署教程视频，点击在 B 站打开">
+      <a class="cover-link" href="https://www.bilibili.com/video/BV1Bg1Ez7EUC/" target="_blank" rel="noopener" title="看 Docker 部署视频教程（B 站）" aria-label="盒子助手 Docker 版部署教程视频，点击在 B 站打开" data-track="video_click">
         <img src="assets/cover-docker.jpg" alt="盒子助手 BoxADB 封面图：网页版 ADB 工具箱" width="1920" height="1080" loading="eager" />
       </a>
-      <figcaption>不知道选哪种用法？看这张图对应的视频教程：<a href="https://www.bilibili.com/video/BV1Bg1Ez7EUC/" target="_blank" rel="noopener">B 站 · Docker 版部署讲解</a></figcaption>
+      <figcaption>不知道选哪种用法？看这张图对应的视频教程：<a href="https://www.bilibili.com/video/BV1Bg1Ez7EUC/" target="_blank" rel="noopener" data-track="video_click">B 站 · Docker 版部署讲解</a></figcaption>
     </figure>
   </div>
 </header>
@@ -145,7 +154,7 @@
         </ol>
         <div class="plan-links">
           <a href="install.html#desktop">详细步骤</a>
-          <a href="https://github.com/wukongdaily/boxadb/releases" rel="noopener">下载桥接程序</a>
+          <a href="https://github.com/wukongdaily/boxadb/releases" rel="noopener" data-track="install_desktop">下载桥接程序</a>
         </div>
       </article>
 
@@ -157,7 +166,7 @@
         <p class="plan-note">网页和桥装在同一个容器里，局域网内任何设备打开网址就能用，不用每台电脑再开桥。</p>
         <div class="plan-links">
           <a href="install.html#docker">完整命令与两个坑</a>
-          <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub</a>
+          <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener" data-track="install_docker">Docker Hub</a>
         </div>
       </article>
 
@@ -169,7 +178,7 @@
         <p class="plan-note">装进应用中心，经统一网关与 NAS 同源访问，桌面点图标就开。支持 x86-64 与 arm64。</p>
         <div class="plan-links">
           <a href="install.html#fnos">安装方式</a>
-          <a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener">飞牛版仓库</a>
+          <a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener" data-track="install_fnos">飞牛版仓库</a>
         </div>
       </article>
 
@@ -181,7 +190,7 @@
         <p class="plan-note">提供 apk / ipk 两种包，应用商店手动安装后，在服务菜单里点「盒子助手」。</p>
         <div class="plan-links">
           <a href="install.html#istoreos">安装方式</a>
-          <a href="https://github.com/wukongdaily/boxadb-istoreos" rel="noopener">iStoreOS 版仓库</a>
+          <a href="https://github.com/wukongdaily/boxadb-istoreos" rel="noopener" data-track="install_istoreos">iStoreOS 版仓库</a>
         </div>
       </article>
     </div>
@@ -268,9 +277,9 @@
     <h2>开始用</h2>
     <p>选一种形态，五分钟之内连上你的盒子。项目开源，任何问题欢迎开 Issue。</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
-      <a class="btn btn-ghost" href="https://github.com/wukongdaily/boxadb/releases" rel="noopener">下载桌面版</a>
-      <a class="btn btn-ghost" href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">拉 Docker 镜像</a>
+      <a class="btn btn-primary" href="https://wukongdaily.github.io/boxadb/" rel="noopener" data-track="open_webapp_click">打开网页版</a>
+      <a class="btn btn-ghost" href="https://github.com/wukongdaily/boxadb/releases" rel="noopener" data-track="install_desktop">下载桌面版</a>
+      <a class="btn btn-ghost" href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener" data-track="install_docker">拉 Docker 镜像</a>
     </div>
   </div>
 </section>
@@ -285,9 +294,9 @@
       <a href="install.html">安装</a>
       <a href="faq.html">常见问题</a>
       <a href="https://github.com/wukongdaily/boxadb" rel="noopener">主仓库</a>
-      <a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener">飞牛版</a>
-      <a href="https://github.com/wukongdaily/boxadb-istoreos" rel="noopener">iStoreOS 版</a>
-      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener">Docker Hub</a>
+      <a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener" data-track="install_fnos">飞牛版</a>
+      <a href="https://github.com/wukongdaily/boxadb-istoreos" rel="noopener" data-track="install_istoreos">iStoreOS 版</a>
+      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener" data-track="install_docker">Docker Hub</a>
       <a href="https://space.bilibili.com/250915741" rel="noopener">B 站</a>
       <a href="https://github.com/wukongdaily/boxadb/issues" rel="noopener">反馈问题</a>
     </div>

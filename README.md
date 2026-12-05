@@ -42,6 +42,37 @@ scripts/refresh-stats.sh --fnos 1977 --fnos-since 2026-11-26             # 实�
 
 每次写入都会自动把「数据截至」日期改成当天。改完请目测首屏再提交。
 
+## 访问统计（Microsoft Clarity）
+
+GitHub Pages 不提供站点访问日志，仓库 Traffic 也只统计 GitHub 上的页面与 clone，
+所以统计靠 Clarity 采集脚本。项目 ID：`zoais54d3z`，注入在 4 个页面的 `<head>` 末尾（异步，被拦截不影响页面）。
+
+`js/track.js` 给带 `data-track` 的元素绑定自定义事件，Clarity 未加载时静默降级：
+
+| 事件 | 触发位置 | 想回答的问题 |
+|---|---|---|
+| `donate_click` | 导航栏心形图标 | 捐助入口有没有人真的点 |
+| `open_webapp_click` | 「打开网页版」各处 | 看完介绍有多少人去用 |
+| `install_desktop` | Releases / 下载桥接程序 | 桌面版需求量 |
+| `install_docker` | Docker Hub 链接 | Docker 版需求量 |
+| `install_fnos` | 飞牛版仓库链接 | 飞牛版需求量 |
+| `install_istoreos` | iStoreOS 版仓库链接 | iStoreOS 版需求量 |
+| `video_click` | B 站教程链接 | 有多少人要看视频才动手 |
+
+新增可点入口时，给 `<a>` 加 `data-track="事件名"` 即可，事件名只用字母数字下划线。
+
+### 渠道归因（UTM）
+
+在站外贴链接时带来源参数，Clarity 的来源报表才能拆渠道：
+
+```
+B 站简介     https://wukongdaily.github.io/boxadb-home/?utm_source=bilibili&utm_campaign=video
+飞牛论坛     https://wukongdaily.github.io/boxadb-home/?utm_source=fnos_club
+微信群/公众号 https://wukongdaily.github.io/boxadb-home/?utm_source=wechat
+```
+
+注意：`github.io` 在境内访问本身不稳定，打不开的人不会上报，**任何统计口径都会系统性偏低**。
+
 ## 本地预览
 
 ```bash
