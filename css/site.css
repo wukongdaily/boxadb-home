@@ -177,7 +177,9 @@ summary:hover{color:var(--accent)}
   section{padding:48px 0}
 }
 @media (max-width:600px){
-  .hero-cta .btn{flex:1}
+  .hero-cta .btn{flex:none;font-size:.9rem;padding:11px 12px;white-space:normal}
+  /* 窄屏下按钮单列堆叠，保证每个按钮文字完整可读 */
+  .hero-cta{display:grid;grid-template-columns:1fr;gap:10px}
   .stats b{font-size:1.3rem}
   .shot-tall{max-width:240px}
   /* 窄屏下头部收紧：隐藏副名、缩短按钮内边距，避免 Logo 与按钮挤在一起 */
