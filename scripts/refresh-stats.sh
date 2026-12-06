@@ -47,6 +47,18 @@ say(){ printf '\033[1;32m==>\033[0m %s\n' "$*"; }
 warn(){ printf '\033[1;33m注意：\033[0m %s\n' "$*"; }
 die(){ printf '\033[1;31m错误：\033[0m %s\n' "$*" >&2; exit 1; }
 
+# GitHub API 偶发 EOF / SSL 瞬断，重试 3 次再判失败。
+# 重试提示必须走 stderr —— 否则会被调用方的 $(...) 一起捕获，污染返回值。
+ghapi(){
+  local i out
+  for i in 1 2 3; do
+    if out=$(gh api "$@" 2>/tmp/boxadb-home-api.err); then printf '%s' "$out"; return 0; fi
+    printf '\033[1;33m注意：\033[0m gh api %s 第 %s 次失败：%s\n' "$*" "$i" "$(tail -1 /tmp/boxadb-home-api.err)" >&2
+    sleep 4
+  done
+  return 1
+}
+
 command -v gh >/dev/null 2>&1 || die "需要 gh CLI"
 gh auth status >/dev/null 2>&1 || die "gh 未登录，先跑 gh auth login"
 
@@ -54,18 +66,27 @@ gh auth status >/dev/null 2>&1 || die "gh 未登录，先跑 gh auth login"
 say "抓取 GitHub 数据（${#REPOS[@]} 个仓库）"
 stars=0; forks=0; rel_dl=0; rel_cnt=0
 for r in "${REPOS[@]}"; do
-  meta=$(gh api "repos/$r" --jq '"\(.stargazers_count) \(.forks_count)"') || die "读取 $r 失败"
+  meta=$(ghapi "repos/$r" --jq '"\(.stargazers_count) \(.forks_count)"') || die "读取 $r 失败"
+  printf '%s' "$meta" | grep -Eq '^[0-9]+ [0-9]+$' || die "$r 返回值异常：[$meta]（多半是重试提示混进了输出），已中止"
   set -- $meta; stars=$((stars + $1)); forks=$((forks + $2))
-  n=$(gh api "repos/$r/releases" --jq 'length') || die "读取 $r releases 失败"
-  d=$(gh api "repos/$r/releases" --jq '[.[].assets[].download_count] | add // 0') || die "读取 $r 下载数失败"
+  n=$(ghapi "repos/$r/releases" --jq 'length') || die "读取 $r releases 失败"
+  d=$(ghapi "repos/$r/releases" --jq '[.[].assets[].download_count] | add // 0') || die "读取 $r 下载数失败"
+  printf '%s' "$n" | grep -Eq '^[0-9]+$' || die "$r releases 数量异常：[$n]，已中止"
+  printf '%s' "$d" | grep -Eq '^[0-9]+$' || die "$r 下载数异常：[$d]，已中止"
   rel_cnt=$((rel_cnt + n)); rel_dl=$((rel_dl + d))
   printf '    %-34s %s★ %s⑂  %s 个 Release / %s 次下载\n' "$r" "$1" "$2" "$n" "$d"
 done
 
 # ── Docker Hub 拉取数 ───────────────────────────────────────────
 pulls=""
-if pulls=$(curl -fsS --max-time 20 "https://hub.docker.com/v2/repositories/${DOCKER_REPO}/" \
-      | python3 -c 'import sys,json;print(json.load(sys.stdin)["pull_count"])' 2>/dev/null); then
+for i in 1 2 3; do
+  p=$(curl -fsS --max-time 20 "https://hub.docker.com/v2/repositories/${DOCKER_REPO}/" 2>/dev/null \
+      | python3 -c 'import sys,json;print(json.load(sys.stdin)["pull_count"])' 2>/dev/null) || p=""
+  if [ -n "$p" ]; then pulls="$p"; break; fi
+  printf '\033[1;33m注意：\033[0m Docker Hub 第 %s 次未取到，重试…\n' "$i" >&2; sleep 3
+done
+if [ -n "$pulls" ]; then
+  printf '%s' "$pulls" | grep -Eq '^[0-9]+$' || die "Docker 拉取数格式异常：[$pulls]"
   printf '    %-34s %s 次拉取\n' "$DOCKER_REPO" "$pulls"
 else
   warn "Docker Hub API 未取到数据，保留页面现有拉取数"
@@ -76,8 +97,8 @@ visitors=""; clones=""
 if [ "$TRAFFIC" = 1 ]; then
   v=0; c=0; ok=1
   for r in "${REPOS[@]}"; do
-    a=$(gh api "repos/$r/traffic/views" --jq '.count' 2>/dev/null) || { ok=0; break; }
-    b=$(gh api "repos/$r/traffic/clones" --jq '.count' 2>/dev/null) || { ok=0; break; }
+    a=$(ghapi "repos/$r/traffic/views" --jq '.count' 2>/dev/null) || { ok=0; break; }
+    b=$(ghapi "repos/$r/traffic/clones" --jq '.count' 2>/dev/null) || { ok=0; break; }
     v=$((v + a)); c=$((c + b))
   done
   if [ "$ok" = 1 ]; then visitors=$v; clones=$c
@@ -116,6 +137,11 @@ KV+=(stars="$stars"); KV+=(forks="$forks"); KV+=(rel_dl="$rel_dl"); KV+=(rel_cnt
 [ -n "$fnos_age" ] && KV+=(fnos_age="$fnos_age")
 KV+=(asof="$ASOF")
 
+# ── 合理性闸：不可能的值说明抓取失败，宁可不写 ───────────────────
+[ "$stars" -gt 0 ]   || die "stars 合计为 0，明显异常，已中止（未写入任何文件）"
+[ "$rel_cnt" -gt 0 ] || die "Release 总数为 0，明显异常，已中止（未写入任何文件）"
+[ "$forks" -gt 0 ]   || die "fork 合计为 0，明显异常，已中止（未写入任何文件）"
+
 say "将写入 index.html："
 for kv in "${KV[@]}"; do printf '    %-10s = %s\n' "${kv%%=*}" "${kv#*=}"; done
 
@@ -134,14 +160,21 @@ def fmt(n):
     return f"{int(n):,}" if str(n).isdigit() else n
 
 missing = []
+replaced = {}
 for key, val in vals.items():
     pat = re.compile(r'(<[^>]*\bdata-stat="' + re.escape(key) + r'"[^>]*>)(.*?)(</[^>]+>)', re.S)
-    if not pat.search(s):
+    hits = len(pat.findall(s))
+    if hits == 0:
         missing.append(key); continue
-    s = pat.sub(lambda m, v=fmt(val): m.group(1) + v + m.group(3), s, count=1)
+    # 同一个 key 可能在多处出现（如数据条与正文各一次），必须全部替换，否则会留下过期数字
+    s = pat.sub(lambda m, v=fmt(val): m.group(1) + v + m.group(3), s)
+    replaced[key] = hits
 
 left = re.findall(r'data-stat="([a-z_]+)"', s)
 unfilled = [k for k in left if k not in vals]
+multi = {k: v for k, v in replaced.items() if v > 1}
+if multi:
+    print("  多处同步更新：" + ", ".join(f"{k}×{v}" for k, v in sorted(multi.items())))
 if missing:
     sys.exit("页面里找不到这些标记：" + ", ".join(missing))
 if unfilled:

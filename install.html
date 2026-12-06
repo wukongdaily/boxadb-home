@@ -132,12 +132,35 @@ volumes:
       <li>或从 <a href="https://github.com/wukongdaily/boxadb-fnos/releases" rel="noopener" data-track="install_fnos">飞牛版 Releases</a> 下载 <code>.fpk</code>，在应用中心手动安装</li>
       <li>安装时会自动依赖 Node.js 运行时，装完从飞牛桌面点图标打开</li>
     </ol>
+    <figure class="shot" style="margin:22px 0">
+      <img src="assets/fnos-store-head.jpg" alt="飞牛应用中心里盒子助手的详情页：Beta 标签、评分 3.5、开发者 wukongdaily、大小 429.8 KB、当前版本 0.1.27" width="2202" height="690" loading="lazy" />
+      <figcaption>飞牛应用中心详情页实拍：它是应用中心里的一个正式应用，带 Beta 标签、评分与版本信息，由系统托管启停与升级</figcaption>
+    </figure>
+
+    <h3 class="sub">值得装进飞牛的三个理由</h3>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>天生 HTTPS，不用配证书</h3>
+        <p>走统一网关与 NAS 同源访问，不存在自签证书要点「继续访问」的问题，浏览器限制也一并消失。</p>
+      </div>
+      <div class="card">
+        <h3>手机平板随时能用</h3>
+        <p>应用常驻在 NAS 上，人在客厅用手机打开飞牛 App 就能连盒子，不用先开电脑、也不用再开桥接程序。</p>
+      </div>
+      <div class="card">
+        <h3>系统托管，升级卸载干净</h3>
+        <p>由应用中心管理启停与升级，数据落在 NAS 自己的存储上；卸载不留残余进程和目录。</p>
+      </div>
+    </div>
+
     <div class="callout">
       <b>说明：</b>
       <ul>
         <li>支持 x86-64 与 arm64 的飞牛机型。</li>
         <li>自 2026-11 起，飞牛应用包必须由开发者证书签名，商店不接受无签名包。</li>
         <li>这一版<b>关掉了 USB 数据线直连</b>（NAS 上没意义），走的是网络 ADB 与无线调试配对。</li>
+        <li>安装时会自动依赖 Node.js 运行时（<code>nodejs_v24</code>），首次安装会一并拉起来，稍等片刻即可。</li>
+        <li>iPhone 用户注意：请用<b>飞牛 App 内打开</b>这个应用。iOS 上的任何浏览器都不提供 WebUSB，而内嵌页走的是 NAS 服务端连接，配对与安装都能正常完成。</li>
       </ul>
     </div>
     <p style="margin-top:20px"><a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener" data-track="install_fnos">飞牛版仓库 boxadb-fnos</a></p>

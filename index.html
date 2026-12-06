@@ -64,16 +64,16 @@
       <a class="btn btn-ghost" href="https://www.bilibili.com/video/BV1RwsG6dEd9" rel="noopener" data-track="video_click">视频教程</a>
     </div>
     <ul class="stats">
-      <li><b data-stat="stars">567</b><span>GitHub Star（4 个仓库）</span></li>
-      <li><b data-stat="forks">114</b><span>Fork</span></li>
-      <li><b data-stat="rel_dl">4,324</b><span>Release 文件下载（<b data-stat="rel_cnt">23</b> 个版本）</span></li>
-      <li><b data-stat="fnos">1,977</b><span>飞牛装机（<span data-stat="fnos_age">11-26 上架，约 9 天</span>）</span></li>
-      <li><b data-stat="pulls">2,900</b><span>Docker Hub 拉取</span></li>
+      <li><b data-stat="stars">570</b><span>GitHub Star（4 个仓库）</span></li>
+      <li><b data-stat="forks">116</b><span>Fork</span></li>
+      <li><b data-stat="rel_dl">4,526</b><span>Release 文件下载（<b data-stat="rel_cnt">23</b> 个版本）</span></li>
+      <li><a href="install.html#fnos"><b data-stat="fnos">2,532</b><span>飞牛累计装机（<span data-stat="fnos_age">11-26 上架，约 10 天</span>）→</span></a></li>
+      <li><b data-stat="pulls">3,080</b><span>Docker Hub 拉取</span></li>
       <li><b data-stat="visitors">4,993</b><span>两周独立访客（GitHub 后台）</span></li>
       <li><b data-stat="clones">674</b><span>两周 clone / pull 人数</span></li>
       <li><b>4</b><span>种部署形态 · x86-64 与 arm64</span></li>
     </ul>
-    <p class="stats-note">数据截至 <span data-stat="asof">2026-12-05</span>：Star / Fork / Release 下载与访客、clone 来自 GitHub API，Docker 拉取来自 Docker Hub，飞牛装机来自飞牛开发者中心概览页。</p>
+    <p class="stats-note">数据截至 <span data-stat="asof">2026-12-06</span>：Star / Fork / Release 下载与访客、clone 来自 GitHub API，Docker 拉取来自 Docker Hub，飞牛累计装机来自飞牛开发者中心概览页。</p>
     <figure class="hero-cover">
       <a class="cover-link" href="https://www.bilibili.com/video/BV1Bg1Ez7EUC/" target="_blank" rel="noopener" title="看 Docker 部署视频教程（B 站）" aria-label="盒子助手 Docker 版部署教程视频，点击在 B 站打开" data-track="video_click">
         <img src="assets/cover-docker.jpg" alt="盒子助手 BoxADB 封面图：网页版 ADB 工具箱" width="1920" height="1080" loading="eager" />
@@ -133,6 +133,28 @@
       <figure class="shot">
         <img src="assets/fnos-pairing.jpg" alt="无线调试配对弹窗：提示端口不接受明文连接，并引导填写配对码与配对端口" width="2216" height="1544" loading="lazy" />
         <figcaption>端口不接受明文连接时的配对引导弹窗</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row" id="fnos" style="margin-top:34px;border-top:1px solid var(--line)">
+      <div class="f-text">
+        <span class="badge">飞牛 fnOS 原生版</span>
+        <h3>装进 NAS 之后，手机在客厅也能管盒子</h3>
+        <p>这一版不是网页套壳，而是<b>装进飞牛应用中心的原生应用</b>：桌面点图标就开，
+        经统一网关与 NAS 同源访问，所以<b>天生就是 HTTPS</b> —— 不用自己配证书，
+        iPhone 的 Safari 也能用。装一次就常驻，不必在每台电脑上再开桥接程序，
+        手机、平板打开飞牛 App 就能连盒子。</p>
+        <p class="muted">累计装机 <span data-stat="fnos">2,532</span> 台 · <span data-stat="fnos_age">11-26 上架，约 10 天</span> · 支持 x86-64 与 arm64 · 安装包已用开发者证书签名 · 自动依赖 Node.js 运行时</p>
+        <p>
+          <a class="btn btn-ghost btn-sm" href="install.html#fnos">看怎么装</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener" data-track="install_fnos">飞牛版仓库</a>
+        </p>
+      </div>
+      <figure class="shot">
+        <a class="shot-link" href="install.html#fnos" title="到安装页看清晰的详情页实拍与完整说明">
+          <img src="assets/fnos-store.jpg" alt="飞牛应用中心的盒子助手详情页" width="2202" height="1584" loading="lazy" />
+        </a>
+        <figcaption>飞牛应用中心详情页实拍 —— <a href="install.html#fnos">到安装页看清晰版与完整说明 →</a></figcaption>
       </figure>
     </div>
   </div>
