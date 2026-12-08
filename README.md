@@ -12,10 +12,25 @@ index.html          首页：封面 + 数据 + 功能卡入口 + 四种装法摘
 features.html       功能：六项功能各配一张真实界面截图（16:9）
 install.html        安装：四种形态的命令、Compose 写法、host 网络与数据卷等坑、选型对照表
 faq.html            常见问题：HTTPS 说明（配手机截图）+ 连接/授权/部署 共 13 条
+changelog.html      更新日志：由脚本从主仓 CHANGELOG.md 生成，不要手改
 css/site.css        配色与 boxadb 应用本体一致（--accent:#3ddc84）
 assets/             图片与图标
+scripts/
+  refresh-stats.sh          刷新首屏统计数字（GitHub / Docker Hub / 飞牛装机手填）
+  make-changelog-page.mjs   从 ../boxadb/CHANGELOG.md 生成 changelog.html
 .nojekyll           跳过 Jekyll 构建，原样发布
 ```
+
+## 更新日志怎么维护
+
+真源只有一个：主仓 `boxadb/CHANGELOG.md`（按日期倒序，写给用户看的白话）。
+宣传站这页是产物 —— 改完主仓那份，在这里跑一次：
+
+```bash
+node scripts/make-changelog-page.mjs        # 默认读 ../boxadb/CHANGELOG.md
+```
+
+不要直接编辑 `changelog.html`，下次生成会被覆盖。
 
 ## 图片约定（重要）
 
