@@ -1,0 +1,94 @@
+name: Pages - deploy and refresh stats
+
+# Pages 发布源已设为「GitHub Actions」，站点必须由本 workflow 亲自部署。
+# 三重职责，共用一套部署步骤：
+#   1) 你正常改内容 push 到 main  -> 直接发布最新站点（不碰统计数字）
+#   2) 每天早上 6 点(北京)定时      -> 刷新公开统计数字 -> 提交回 main -> 发布
+#   3) Actions 页手动 Run workflow  -> 同上，且可顺手填飞牛装机数
+# 关键：GITHUB_TOKEN 的 push 不会再触发 workflow，所以刷数字那次必须「同一趟自己部署」，
+#       因此部署步骤无条件跟在刷新步骤后面，而不是另开一个 deploy-on-push 流水线。
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # GitHub cron 为 UTC。北京 06:00 = UTC 前一天 22:00。
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+    inputs:
+      fnos:
+        description: "飞牛装机数（留空 = 本次不更新该数字）"
+        required: false
+        default: ""
+      fnos_since:
+        description: "飞牛上架日期 YYYY-MM-DD（填了 fnos 才生效，换算「约 X 天」）"
+        required: false
+        default: ""
+
+# 串行化，避免定时与手动/内容推送同时改 index.html 造成 push 冲突
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # 仅刷数字那趟用到（把 index.html 提交回 main）
+  pages: write      # deploy-pages 需要
+  id-token: write   # deploy-pages 需要
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai   # 让脚本 date 算出北京当天，作为「数据截至」
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Refresh stats (schedule / manual only)
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # gh 读取 stars/forks/releases（公开仓只读够用）
+          FNOS_IN: ${{ github.event.inputs.fnos }}
+          FNOS_SINCE_IN: ${{ github.event.inputs.fnos_since }}
+        run: |
+          set -euo pipefail
+          ARGS=(--no-traffic)   # 只刷有公开来源的数字；访客/clone 不在这里动
+          if [ -n "${FNOS_IN:-}" ]; then
+            ARGS+=(--fnos "${FNOS_IN}")
+            if [ -n "${FNOS_SINCE_IN:-}" ]; then
+              ARGS+=(--fnos-since "${FNOS_SINCE_IN}")
+            fi
+          fi
+          bash scripts/refresh-stats.sh "${ARGS[@]}"
+
+      - name: Commit numbers back to main (schedule / manual only)
+        if: github.event_name != 'push'
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- index.html; then
+            echo "index.html 无变化，跳过提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "chore(stats): refresh homepage numbers"
+          git push origin HEAD:main
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .   # 站点就在仓库根目录（index/install/features/faq/changelog + css/js/assets）
+
+  deploy:
+    needs: build-and-deploy
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
