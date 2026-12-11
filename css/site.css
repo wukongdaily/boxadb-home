@@ -44,6 +44,9 @@ code{font-family:var(--mono);font-size:.9em;background:var(--panel-2);padding:.1
 .btn-ghost{border-color:var(--line-2);color:var(--text)}
 .btn-ghost:hover{background:var(--panel)}
 .btn-sm{padding:8px 14px;font-size:.88rem}
+.btn-fnos{background:var(--teal);color:#04201c}
+.btn-fnos:hover{background:#45e0cd}
+.nav-cta{display:inline-flex;align-items:center;gap:10px}
 
 /* ── 首页 Hero ── */
 .hero{padding:56px 0 60px;background:var(--bg-2);border-bottom:1px solid var(--line)}
@@ -207,4 +210,7 @@ summary:hover{color:var(--accent)}
   .nav-in{height:52px;gap:10px}
   /* 捐助图标在窄屏保持可见（它是唯一的打赏入口） */
   .nav .btn-sm{padding:7px 11px;font-size:.82rem}
+  /* 顶部两个按钮（飞牛版 / 打开网页版）窄屏并排不换行 */
+  .nav-cta{gap:8px}
+  .nav-cta .btn{white-space:nowrap}
 }

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>飞牛 fnOS 原生版 — 盒子助手 BoxADB</title>
+<meta name="description" content="盒子助手 BoxADB 飞牛 fnOS 原生版：装进应用中心的原生应用，桌面内嵌窗口一键打开，天然 HTTPS。设备首页、局域网扫描、多端一次授权、中文文字输入等能力仅飞牛版提供。" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="盒子助手 BoxADB · 飞牛 fnOS 原生版" />
+<meta property="og:description" content="装进飞牛应用中心的原生应用：点图标就开、同源 HTTPS、配对一次全家设备通用、中文直接打字上电视。" />
+<meta property="og:image" content="https://wukongdaily.github.io/boxadb-home/assets/fnos-scan.jpg" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="stylesheet" href="css/site.css" />
+  <!-- Microsoft Clarity 访问统计（异步注入，被拦截时不影响页面） -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zoais54d3z");
+  </script>
+  <script defer src="js/track.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/logo.png" alt="" width="26" height="26" />
+      <span>盒子助手</span>
+      <a class="donate" href="https://wkdaily.cpolar.cn/01" target="_blank" rel="noopener"
+         title="支持后续更新 · 在新窗口打开" aria-label="捐助支持，在新窗口打开" data-track="donate_click">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.8 5.1a5.4 5.4 0 0 0-7.7 0L12 6.2l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7l1.1 1.1L12 21.4l7.7-7.5 1.1-1.1a5.4 5.4 0 0 0 0-7.7Z"/>
+        </svg>
+      </a>
+    </a>
+    <div class="nav-links">
+      <a href="features.html">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html">常见问题</a>
+      <a href="changelog.html">更新日志</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-fnos btn-sm" href="fnos.html" aria-current="page" data-track="fnos_nav_click">飞牛版</a>
+      <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener" data-track="open_webapp_click">打开网页版</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">首页</a> / 飞牛版</p>
+    <h1>飞牛 fnOS 原生版</h1>
+    <p>这一版不是网页套壳，而是<b>装进飞牛应用中心的原生应用</b>：桌面点图标就开，经统一网关与 NAS 同源访问，天然就是 HTTPS；
+    手机、平板打开飞牛 App 就能连盒子。下面这些能力，是装进飞牛后才有的。</p>
+    <div class="hero-cta" style="margin-top:22px">
+      <a class="btn btn-primary" href="install.html#fnos" data-track="install_fnos">看怎么装</a>
+      <a class="btn btn-ghost" href="https://github.com/wukongdaily/boxadb-fnos/releases" rel="noopener" data-track="install_fnos">下载 .fpk</a>
+      <a class="btn btn-ghost" href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener" data-track="install_fnos">飞牛版仓库</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="tight">
+  <div class="wrap">
+    <p class="sec-lead"><b style="color:var(--text)">飞牛版专属：</b>以下四项目前<b style="color:var(--text)">仅飞牛原生版提供</b>，
+    Docker 版暂未跟进，网页版不一定支持。装进飞牛，就能用这一整套。</p>
+
+    <div class="feature-row" id="home">
+      <div class="f-text">
+        <span class="badge">飞牛版专属 · 设备首页</span>
+        <h3>连过的盒子，存成一张列表</h3>
+        <p>成功连上的盒子会存进设备列表——名称、IP、授权状态一屏看全，想操作哪台点一下即可切换，不用每回重输地址。
+        右上角「扫描局域网」负责发现新设备，右下角常驻文字输入浮窗，随手就能给电视打字。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-home.jpg" alt="设备首页：已连接设备列表（名称 / IP / 已授权）与右上角扫描按钮、文字输入浮窗" width="1920" height="1080" loading="lazy" />
+        <figcaption>「设备首页」：已连接设备列表 + 右上角「扫描局域网」+ 右下文字输入浮窗</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip" id="scan">
+      <div class="f-text">
+        <span class="badge">飞牛版专属 · 局域网扫描</span>
+        <h3>不知道盒子 IP？先扫一遍</h3>
+        <p>点一下就在整个局域网里找开着 ADB / 无线调试的盒子和智能电视，连品牌、IP、系统版本一起列进结果清单。
+        新发现的设备点「+ 添加」直接入库，省掉翻路由器后台、到处查地址的麻烦。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-scan.jpg" alt="局域网扫描结果：雷达动效与发现的设备清单（品牌、IP、系统版本、一键添加）" width="1920" height="1080" loading="lazy" />
+        <figcaption>「局域网扫描」：正在扫描的动效 + 发现的设备清单（新发现标签、一键添加）</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row" id="multi-auth">
+      <div class="f-text">
+        <span class="badge">飞牛版专属 · 多端一次授权</span>
+        <h3>配对一次，全家设备通用</h3>
+        <p>盒子一旦授权，凭据（adbkey，权限 0600）由飞牛 NAS 统一保管。
+        之后无论你在电脑浏览器、手机还是平板打开，连的都是同一批已授权设备，不必每台各配一遍。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-multi-auth.jpg" alt="多端一次授权示意图：飞牛 NAS 持有共享 adbkey，连接电脑、手机、平板与电视盒子" width="1920" height="1080" loading="lazy" />
+        <figcaption>工作原理示意：NAS 统一保管密钥，多端共享同一批已授权设备（此图为概念示意图）</figcaption>
+      </figure>
+    </div>
+
+    <div class="feature-row flip" id="text-input">
+      <div class="f-text">
+        <span class="badge">飞牛版专属 · 文字输入</span>
+        <h3>中文直接打字上电视，告别遥控器拼音</h3>
+        <p>在网页里输入中文，通过 ADBKeyBoard 实时推送到盒子——搜索、回车、完成、全选、退格、清空都是现成按钮，
+        还能粘贴并发送。给电视搜片名、填账号，比拿遥控器拼拼音快太多。</p>
+      </div>
+      <figure class="shot">
+        <img src="assets/fnos-text.jpg" alt="文字输入页：中文输入框与发送、粘贴并发送、编辑与动作按钮" width="1920" height="1080" loading="lazy" />
+        <figcaption>「文字输入」：输入框 + 发送 / 粘贴并发送 + 编辑 / 动作按钮</figcaption>
+      </figure>
+    </div>
+
+    <p class="muted" style="margin-top:22px">其余通用能力（流式安装 APK/XAPK/APKM、ADB 终端、应用管理、设备信息、遥控器、日志等）
+    与网页版同源，详见 <a href="features.html">功能一览</a>。</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 style="margin-top:0">为什么装进飞牛</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3 style="margin-top:0">常驻 NAS，随取随用</h3>
+        <p>应用常驻在 NAS 上，人在客厅用手机打开飞牛 App 就能连盒子，不用先开电脑、也不用再开桥接程序。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">系统托管，卸载干净</h3>
+        <p>由应用中心管理启停与升级，数据落在 NAS 自己的存储上；卸载不留残余进程和目录。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">同源 HTTPS，免配置</h3>
+        <p>经统一网关与 NAS 同源访问，天然加密，不用额外配证书；Safari 直连没有明文限制。</p>
+      </div>
+    </div>
+
+    <figure class="shot" style="margin-top:26px">
+      <img src="assets/fnos-store.jpg" alt="飞牛应用中心的盒子助手详情页" width="2202" height="1584" loading="lazy" />
+      <figcaption>飞牛应用中心详情页实拍 —— 它是应用中心里的一个正式应用，带 Beta 标签、评分与版本信息，由系统托管启停与升级。完整安装步骤见 <a href="install.html#fnos">安装页 →</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout">
+      <b>适用与注意</b>
+      <ul>
+        <li>支持 x86-64 与 arm64 的飞牛机型；自 2026-11 起，飞牛应用包必须由开发者证书签名，商店不接受无签名包。</li>
+        <li>安装包会自动依赖 Node.js 运行时，装完从飞牛桌面点图标打开。</li>
+        <li>iPhone / iPad 用户：请用<b>飞牛 App 内打开</b>这个应用。iOS 上的任何浏览器都不提供 WebUSB，而内嵌页走 NAS 服务端连接，配对与安装都能正常完成。</li>
+        <li>本页四项专属能力目前仅飞牛版提供，Docker 版暂未跟进。</li>
+      </ul>
+    </div>
+    <p style="margin-top:22px"><a href="install.html#fnos" data-track="install_fnos">查看完整安装方式</a> ·
+      <a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener" data-track="install_fnos">飞牛版仓库 boxadb-fnos</a></p>
+
+    <div class="pager">
+      <a href="features.html"><span class="lbl">上一页</span>功能一览</a>
+      <a href="install.html" style="text-align:right"><span class="lbl">下一页</span>怎么装（四种形态）</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-links">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能</a>
+      <a href="install.html">安装</a>
+      <a href="faq.html">常见问题</a>
+        <a href="changelog.html">更新日志</a>
+      <a href="https://github.com/wukongdaily/boxadb" rel="noopener">主仓库</a>
+      <a href="https://github.com/wukongdaily/boxadb-fnos" rel="noopener" data-track="install_fnos">飞牛版</a>
+      <a href="https://github.com/wukongdaily/boxadb-istoreos" rel="noopener" data-track="install_istoreos">iStoreOS 版</a>
+      <a href="https://hub.docker.com/r/wukongdaily/boxadb" rel="noopener" data-track="install_docker">Docker Hub</a>
+      <a href="https://space.bilibili.com/250915741" rel="noopener">B 站</a>
+      <a href="https://github.com/wukongdaily/boxadb/issues" rel="noopener">反馈问题</a>
+    </div>
+    <p class="credit">
+      协议与实现致谢（均为 MIT）：<a href="https://github.com/yume-chan/ya-webadb" rel="noopener">@yume-chan/ya-webadb (Tango)</a> ·
+      <a href="https://xtermjs.org/" rel="noopener">xterm.js</a> ·
+      <a href="https://github.com/101arrowz/fflate" rel="noopener">fflate</a>
+    </p>
+    <p class="muted">盒子助手 BoxADB · 开源 MIT · 本站为项目介绍页，应用本体在 GitHub Pages 与飞牛应用中心</p>
+  </div>
+</footer>
+
+</body>
+</html>
