@@ -35,10 +35,7 @@
       <a href="changelog.html" class="on">更新日志</a>
       <a href="https://github.com/wukongdaily/boxadb" rel="noopener">GitHub</a>
     </div>
-    <div class="nav-cta">
-      <a class="btn btn-fnos btn-sm" href="fnos.html" data-track="fnos_nav_click">飞牛版</a>
-      <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
-    </div>
+    <a class="btn btn-primary btn-sm" href="https://wukongdaily.github.io/boxadb/" rel="noopener">打开网页版</a>
   </div>
 </nav>
 
@@ -53,6 +50,28 @@
 <main>
 <section class="tight">
   <div class="wrap-narrow">
+
+    <section class="cl-day">
+      <h2>2026-12-14</h2>
+      <ul>        <li>修复<b>大安装包（如 70MB 的 Kodi）安装失败</b>：之前装较大的 APK 常报「Socket closed」装不上、小包却正常。现在大文件改用更稳的分块推送安装，传得慢或中途卡住会自动重试；进度也分成「传输中 / 安装中」两段显示，不再像卡死。</li>
+        <li>应用列表里<b>较长的包名不再被截断</b>，改为最多两行完整显示，方便核对是哪个应用。</li>
+        <li>界面<b>默认主题改为「跟随系统」</b>：没手动选过主题的人，打开即自动跟随系统的深色 / 浅色；已选过主题的仍保留其选择。</li></ul>
+    </section>
+
+    <section class="cl-day">
+      <h2>2026-12-13</h2>
+      <ul>        <li>新增<b>界面主题</b>：顶栏 🌐 菜单里多了「主题」一节，共 7 种配色——默认（黑底）、浅色、纸墨暖、青花瓷、松烟绿、天青、蜜杏，另有「跟随系统」可随系统的浅色模式自动切换。选择记在当前浏览器里，点哪套立刻生效。</li></ul>
+    </section>
+
+    <section class="cl-day">
+      <h2>2026-12-12</h2>
+      <ul>        <li>新增<b>文字输入</b>页：把中文、长文本一次打进电视上正聚焦的输入框，不用拿遥控器一个键一个键敲。页面里内置了一个约 18 KB 的开源输入法，点「一键启用」会自动装好并切过去；有发送、粘贴并发送、清空、退格、全选，以及「搜索 / 完成 / 回车」三个动作按钮，用完可以一键恢复原来的输入法。</li>
+        <li>新增<b>我的设备</b>：连上任意一台会自动收录，下次点一下就切过去，不用再翻 IP。卡片显示品牌图标、机型、安卓版本；支持置顶、改名、删除，也能在弹层里直接填 IP 连新设备。</li>
+        <li>设备列表存的位置会自动判断：桥带 Node 运行时（v0.1.5 起的桌面桥接程序）就存在这台电脑的数据目录里，<b>同一台电脑换浏览器、开无痕窗口都不用重新授权</b>；没有则退回当前浏览器。手机和电脑共用同一份，需要 NAS / Docker 版。</li>
+        <li><b>统一 adb 授权</b>：连上盒子时优先使用桥那把 adb 密钥，因此同一台电脑上各浏览器共用一把钥匙，电视只需点一次「允许 USB 调试」。桥不提供该能力时自动退回每浏览器一把，连接行为不变。</li>
+        <li>新手引导页上那颗<b>「去连我的盒子 →」</b>改成直接打开「我的设备」列表，不用再自己去找顶部的 IP 输入框。</li>
+        <li>「我的设备」弹层里多了一个<b>扫描局域网</b>：自动找出网段里已经开着调试、在 5555 上应答的盒子，点一下就连。电脑上的桥接程序<b>升级后开箱就有</b>，不用设任何东西；但当前已发布的 v0.1.8 还没有这个接口，旧桥会自动把按钮藏起来（不是坏了）。</li></ul>
+    </section>
 
     <section class="cl-day">
       <h2>2026-12-09</h2>
